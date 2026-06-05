@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HACCP Review</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Audit Review</h1>
+
+  <div id="summary"></div>
+
+  <button onclick="generatePDF()">Generate PDF</button>
+
+  <button onclick="window.location.href='index.html'">
+    Back to Audit
+  </button>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+<script src="supabase.js"></script>
+<script src="review.js"></script>
+<script src="pdf.js"></script>
+
+</body>
+</html>

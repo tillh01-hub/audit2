@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HACCP Audit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- SETUP -->
+  <div id="setupCard" class="card">
+    <h1>HACCP Audit Setup</h1>
+
+    <input id="auditor" placeholder="Auditor Name">
+    <input id="store" placeholder="Store Number">
+    <input id="mod" placeholder="Manager on Duty">
+    <input id="datetime" type="datetime-local">
+
+    <button id="startBtn" class="btn green" disabled>Start Audit</button>
+  </div>
+
+  <!-- AUDIT -->
+  <div id="audit" class="hidden">
+
+    <div class="tabs">
+      <button onclick="setTab('fsms')">FSMS</button>
+      <button onclick="setTab('ph')">PH</button>
+      <button onclick="setTab('prp')">PRP</button>
+      <button onclick="setTab('ops')">OPS</button>
+    </div>
+
+    <div id="questions"></div>
+
+    <button class="btn green" onclick="goReview()">Finish & Review</button>
+  </div>
+
+</div>
+
+<!-- REVIEW -->
+<div id="reviewModal" class="modal hidden">
+  <div class="modal-content">
+
+    <h2>Audit Review</h2>
+    <div id="reviewStats"></div>
+
+    <button class="btn green" onclick="generatePDF()">Generate PDF</button>
+    <button class="btn" onclick="closeReview()">Back</button>
+
+  </div>
+</div>
+
+<script src="supabase.js"></script>
+<script src="app.js"></script>
+<script src="pdf.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HACCP Setup</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card">
+    <h1>HACCP Audit Setup</h1>
+
+    <input id="auditor" placeholder="Auditor">
+    <input id="store" placeholder="Store">
+    <input id="mod" placeholder="Manager On Duty">
+    <input id="datetime" type="datetime-local">
+
+    <button class="btn primary" onclick="startAudit()">
+      Start Audit
+    </button>
+  </div>
+
+</div>
+
+<script>
+function startAudit() {
+
+  const meta = {
+    auditor: auditor.value,
+    store: store.value,
+    mod: mod.value,
+    datetime: datetime.value
+  };
+
+  if (!meta.auditor || !meta.store || !meta.mod || !meta.datetime) {
+    alert("Please complete all fields");
+    return;
+  }
+
+  localStorage.setItem("haccp_meta", JSON.stringify(meta));
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
